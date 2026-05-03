@@ -1,0 +1,570 @@
+/* ============================================================
+   KALPESH RAWAL — PORTFOLIO STYLESHEET
+   File: style.css
+   Sections:
+   1. Reset & Base
+   2. CSS Variables
+   3. Navigation
+   4. Hero
+   5. Shared Section Styles
+   6. About
+   7. Skills
+   8. Projects
+   9. Contact / Footer
+   10. Scroll Animations
+   11. Responsive (Mobile)
+============================================================ */
+
+
+/* ────────────────────────────────────────
+   1. RESET & BASE
+──────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+
+/* ────────────────────────────────────────
+   2. CSS VARIABLES (your colour palette)
+──────────────────────────────────────── */
+
+:root {
+  --bg:        #0a0a0f;
+  --bg2:       #111118;
+  --accent:    #6c63ff;
+  --accent2:   #ff6b6b;
+  --text:      #f0f0f5;
+  --muted:     #8888a0;
+  --border:    rgba(255, 255, 255, 0.07);
+  --card:      rgba(255, 255, 255, 0.04);
+}
+
+
+/* ────────────────────────────────────────
+   3. NAVIGATION
+──────────────────────────────────────── */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+
+/* ────────────────────────────────────────
+   4. HERO SECTION
+──────────────────────────────────────── */
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 60px;
+  max-width: 900px;
+}
+
+.hero-tag {
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+#hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.hero-desc {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 14px 32px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(108, 99, 255, 0.4);
+}
+
+.btn-outline {
+  padding: 14px 32px;
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--card);
+}
+
+
+/* ────────────────────────────────────────
+   5. SHARED SECTION STYLES
+──────────────────────────────────────── */
+
+section {
+  padding: 90px 60px;
+}
+
+.section-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 50px;
+  line-height: 1.1;
+}
+
+
+/* ────────────────────────────────────────
+   6. ABOUT SECTION
+──────────────────────────────────────── */
+
+#about {
+  background-color: var(--bg2);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.about-text p strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.stat-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.stat-card:hover {
+  border-color: rgba(108, 99, 255, 0.35);
+  transform: translateY(-3px);
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+
+/* ────────────────────────────────────────
+   7. SKILLS SECTION
+──────────────────────────────────────── */
+
+#skills {
+  background-color: var(--bg);
+}
+
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills-list li {
+  background-color: rgba(108, 99, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+  cursor: default;
+}
+
+.skills-list li:hover {
+  background-color: rgba(108, 99, 255, 0.2);
+  border-color: rgba(108, 99, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+
+/* ────────────────────────────────────────
+   8. PROJECTS SECTION
+──────────────────────────────────────── */
+
+#projects {
+  background-color: var(--bg2);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.25s, border-color 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* top colour line that appears on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(108, 99, 255, 0.35);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-num {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.project-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-tags span {
+  font-size: 12px;
+  padding: 4px 12px;
+  background-color: rgba(108, 99, 255, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: 20px;
+}
+
+.project-link {
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+
+.project-link:hover {
+  color: var(--accent);
+}
+
+
+/* ────────────────────────────────────────
+   9. CONTACT / FOOTER
+──────────────────────────────────────── */
+
+footer {
+  background-color: var(--bg);
+  padding: 90px 60px 40px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+footer h2 {
+  margin-bottom: 16px;
+}
+
+.contact-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 36px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  margin-bottom: 40px;
+  transition: color 0.2s;
+}
+
+.contact-email:hover {
+  color: var(--accent);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+/* base style for both buttons */
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color 0.25s, color 0.25s, background-color 0.25s, transform 0.2s;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* GitHub — white glow on hover */
+#github-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Instagram — pink/purple gradient glow on hover */
+#instagram-btn:hover {
+  border-color: #e1306c;
+  color: #e1306c;
+  background-color: rgba(225, 48, 108, 0.08);
+}
+
+.copyright {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+
+/* ────────────────────────────────────────
+   10. SCROLL ANIMATIONS
+──────────────────────────────────────── */
+
+/* elements start hidden and below */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* JavaScript adds this class when element enters screen */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ────────────────────────────────────────
+   11. RESPONSIVE — MOBILE SCREENS
+──────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  nav {
+    padding: 16px 24px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  #hero {
+    padding: 0 24px;
+  }
+
+  #hero h1 {
+    font-size: 42px;
+  }
+
+  section {
+    padding: 60px 24px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 60px 24px 30px;
+  }
+
+  .contact-email {
+    font-size: 18px;
+  }
+
+}
